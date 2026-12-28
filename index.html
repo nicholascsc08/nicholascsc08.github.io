@@ -1,47 +1,90 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#08282e">
-<title>REAL FISHING · 雪松湖</title>
-<style>
-*{box-sizing:border-box}body{margin:0;background:#08282e;color:#f8f3dd;font-family:system-ui,sans-serif}
-main{min-height:100svh;display:flex;flex-direction:column;position:relative;isolation:isolate;overflow:hidden}
-header,footer{display:flex;justify-content:space-between;align-items:center;padding:4vh 7vw;letter-spacing:.17em;font-size:12px;font-weight:600}
-button{font:inherit;color:inherit;background:transparent;border:1px solid #f8f3dd88;border-radius:2em;padding:.65em 1.3em;cursor:pointer}
-section{margin:6vh 7vw 0;max-width:55rem}h1{font:normal clamp(3.1rem,9vw,8rem)/.97 Georgia,serif;letter-spacing:-.05em;margin:0}
-p{max-width:33em;line-height:1.65;font-size:clamp(1rem,1.6vw,1.25rem);color:#d6e6de}
-svg{width:100%;height:58vh;position:absolute;bottom:0;z-index:-1}
-footer{margin-top:auto;padding-top:32vh;font-size:11px;color:#bbd6ca}
-:lang(en) .zh,:lang(zh) .en{display:none}
-@media(max-width:640px){section{margin-top:3vh}h1{max-width:6em}svg{height:48vh}header,footer{font-size:10px}}
-</style>
-<main>
-<header>REAL FISHING <button onclick="document.documentElement.lang=document.documentElement.lang==='en'?'zh':'en'"><span class="en">中文</span><span class="zh">English</span></button></header>
-<section>
-<h1>REAL FISHING</h1>
-<p class="en">Cast from the shores of Cedar Lake. Choose your bait, watch the line and reel in your catch in this first-person fishing game for Android.</p>
-<p class="zh">从雪松湖岸边抛出第一竿。挑选鱼饵，观察鱼线，在这款安卓第一人称钓鱼游戏里，慢慢把鱼收进网中。</p>
-</section>
-<svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<defs>
-<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#08282e"/><stop offset=".56" stop-color="#64a49a"/><stop offset="1" stop-color="#ffd795"/></linearGradient>
-<linearGradient id="lake" x2="0" y2="1"><stop stop-color="#518e88"/><stop offset="1" stop-color="#051c25"/></linearGradient>
-<path id="pine" d="M0 0l-12 30h6l-12 22h9l-14 26h46L9 52h9L6 30h6Z"/>
-<g id="grove"><use href="#pine"/><use href="#pine" transform="translate(25 20) scale(.8)"/><use href="#pine" transform="translate(48 33) scale(.65)"/></g>
-</defs>
-<path fill="url(#sky)" d="M0 0h1200v290H0z"/>
-<circle cx="697" cy="195" r="50" fill="#ffdf98"/>
-<path fill="#477e78" d="M0 99L230 167 360 124 641 236 760 200 821 171 880 185 1120 81 1200 112V300H0"/>
-<path fill="#21575a" d="M0 176L260 142 465 216 595 244 734 248 900 222 1110 140 1200 120V300H0"/>
-<path fill="url(#lake)" d="M0 271h1200v229H0z"/>
-<g fill="#0b373d"><use href="#grove" x="290" y="181"/><use href="#grove" x="344" y="201"/><use href="#grove" transform="translate(914 179) scale(-1 1)"/>
-<path d="M0 100Q300 220 542 274L0 298M1200 80Q902 234 773 273L1200 314"/></g>
-<path stroke="#fde3a0" opacity=".65" d="M660 278h73m-60 6h44m-66 9h71m-45 11h66m-76 12h41m-27 14h42m-52 10h24"/>
-<g fill="none" stroke="#b3e1d4"><ellipse cx="584" cy="381" rx="51" ry="6" opacity=".6"/><ellipse cx="584" cy="381" rx="88" ry="11" opacity=".3"/><path d="M0 189Q330 355 584 381" opacity=".5"/></g>
-<path d="M584 353v28" stroke="#fff5d7" stroke-width="3"/><path d="M584 348v14" stroke="#ff7040" stroke-width="5"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>NO.1 STUDIO — Independent Game Studio</title>
+<meta name="description" content="Explore NO.1 STUDIO, the independent game studio behind REAL FISHING. Watch gameplay, visit the fishing grounds and discover our concept art.">
+<meta property="og:image" content="https://nicholascsc08.github.io/media/scene0.webp">
+<meta property="og:title" content="NO.1 STUDIO">
+<meta name="theme-color" content="#101010">
+<link rel="icon" href="mark.svg">
+<link rel="preload" as="image" href="media/scene0.webp">
+<link rel="preload" as="font" crossorigin href="media/archivo.ttf">
+<link rel="stylesheet" href="studio.css">
+<script defer src="studio.js"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3.8v16.4L20 12z"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
 </svg>
-<footer><span>© REAL FISHING</span><span class="en">CEDAR LAKE</span><span class="zh">雪松湖</span></footer>
+<header>
+<a class="brand" href="#home"><img src="mark.svg" alt="">NO.1 STUDIO</a>
+<nav id="nav"><a href="#home" class="current" data-zh="首页">Home</a><a href="#games" data-zh="游戏作品">Games</a><a href="#studio" data-zh="工作室">Studio</a><a href="#gallery" data-zh="画廊">Gallery</a></nav>
+<div class="tools">
+<button id="language" aria-label="Switch language / 切换语言"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12h18"/></svg><span>中文</span></button>
+<button id="motion" class="circle" aria-pressed="false" aria-label="Pause motion / 暂停动态效果"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
+<button id="menu" aria-label="Menu / 菜单" aria-controls="nav" aria-expanded="false"><i></i><i></i></button>
+</div>
+</header>
+<main>
+<section id="home" class="hero">
+<div class="landscape">
+<img class="front" src="media/scene0.webp" fetchpriority="high" alt="">
+<img src="media/scene1.webp" fetchpriority="low" alt="">
+<img src="media/scene2.webp" fetchpriority="low" alt="">
+</div>
+<canvas aria-hidden="true"></canvas>
+<div class="headline">
+<div class="kicker" data-zh="独立游戏工作室">Independent Game Studio</div>
+<h1 aria-label="NO.1 STUDIO">NO<span>.</span>1<br>STUDIO</h1>
+<div class="actions">
+<a class="cta" href="#games"><span data-zh="探索游戏">Explore games</span><svg><use href="#arrow"/></svg></a>
+<button class="watch"><span class="circle"><svg><use href="#play"/></svg></span><span data-zh="观看实机短片">Watch reel</span></button>
+</div>
+</div>
+<div class="heroFoot">
+<a class="scroll" href="#games"><svg><use href="#arrow"/></svg><span data-zh="向下探索">Scroll to explore</span></a>
+<div class="pager"><span id="num" aria-live="polite">01</span><div class="track"><i></i></div><span>03</span>
+<button class="circle prev" aria-label="Previous scene / 上一幕"><svg><use href="#arrow"/></svg></button>
+<button class="circle next" aria-label="Next scene / 下一幕"><svg><use href="#arrow"/></svg></button></div>
+</div>
+</section>
+<section class="block" id="games">
+<div class="kicker" data-zh="游戏作品">Featured game</div>
+<h2>REAL FISHING</h2>
+<div class="feature">
+<img class="shot" src="media/canyon-vista.webp" alt="Real Fishing" loading="lazy">
+<button class="circle enlarge" aria-label="Enlarge screenshot / 放大截图"><svg><use href="#expand"/></svg></button>
+<div class="featureText"><small>ANDROID <b> / </b> <span data-zh="开发中">IN DEVELOPMENT</span></small>
+<h3 id="place" aria-live="polite"></h3>
+<p data-zh="从峡谷水库到冰川湖，在第一人称视角下读懂水面。选饵、抛竿，感受鱼线绷紧的那一刻。">Read the water from canyon reservoirs to glacial lakes. Pick a lure, cast your line and feel the tension of the first bite.</p>
+<button class="watch"><span class="circle"><svg><use href="#play"/></svg></span><span data-zh="观看实机短片">Watch gameplay</span> <small>00:21</small></button>
+</div>
+</div>
+<div class="spots"></div>
+</section>
+<section class="block" id="studio">
+<div><div class="kicker" data-zh="关于我们">The studio</div><h2>NO.1<br>STUDIO</h2></div>
+<div class="story">
+<h3 data-zh="一个世界，从一个细节开始。">A world begins with one detail.</h3>
+<p data-zh="NO.1 STUDIO 是一家独立游戏工作室。做《REAL FISHING》时，我们把镜头放在水面上方，让你从竿尖的弯曲、鱼线的松紧和水面泛开的涟漪，判断水下发生了什么。">We’re an independent game studio. In REAL FISHING we put the camera just above the water. A bend in the rod, a little slack in the line, a ripple moving against the current. Each detail tells you what’s happening below the surface.</p>
+<p data-zh="离开钓场，我们也在尝试新的色彩、光线与空间。首页的三幅概念作品记录了这些探索。">Away from the water, we experiment with light, scale and colour. The three landscapes on our homepage are studies from that exploration.</p>
+</div>
+</section>
+<section class="block" id="gallery">
+<div class="kicker" data-zh="工作室概念美术">Studio concept art</div>
+<h2 data-zh="概念画廊">GALLERY</h2>
+<div class="artGrid"></div>
+</section>
 </main>
-<script>if(navigator.language.startsWith('zh'))document.documentElement.lang='zh'</script>
-</html>
+<footer><a class="brand" href="#home"><img src="mark.svg" alt="">NO.1 STUDIO</a><small>© <span id="year"></span> NO.1 STUDIO</small><a href="#home" class="top"><span data-zh="回到顶部">Back to top</span><svg><use href="#arrow"/></svg></a></footer>
+<dialog aria-label="Media viewer / 媒体查看器"><div class="viewer">
+<div class="modalHead"><strong></strong><button class="circle exit" aria-label="Close / 关闭"><svg><use href="#close"/></svg></button></div>
+<video controls playsinline preload="none" hidden></video><img alt="" hidden>
+<div class="modalFoot"><button class="circle prev" aria-label="Previous / 上一张"><svg><use href="#arrow"/></svg></button><small></small><button class="circle next" aria-label="Next / 下一张"><svg><use href="#arrow"/></svg></button></div>
+</div></dialog>
+</body></html>
