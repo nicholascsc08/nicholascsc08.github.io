@@ -70,7 +70,7 @@ const grounds=[
   "桌湾"
  ]
 ]
-const file=item=>'media/'+item[0]+'.webp?v=13'
+const file=item=>'media/'+item[0]+'.webp?v=14'
 const saved=k=>{try{return localStorage.getItem('no1-'+k)}catch{return null}}
 const save=(k,v)=>{try{localStorage.setItem('no1-'+k,v)}catch{}}
 let zh=(saved('lang')||navigator.language).startsWith('zh')
@@ -154,7 +154,7 @@ function show(items,i){
   pic.src=file(items[i]);pic.alt=nameOf(items[i])
   $('.modalFoot small').textContent=String(i+1).padStart(2,'0')+' / '+String(items.length).padStart(2,'0')
  }else{
-  video.src='media/reel.mp4?v=13'
+  video.src='media/reel.mp4?v=14'
   video.play().catch(()=>{})
  }
  if(!modal.open)modal.showModal()
