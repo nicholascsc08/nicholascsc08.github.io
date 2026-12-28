@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08282e">
+<title>REAL FISHING · 雪松湖</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#08282e;color:#f8f3dd;font-family:system-ui,sans-serif}
+main{min-height:100svh;display:flex;flex-direction:column;position:relative;isolation:isolate;overflow:hidden}
+header,footer{display:flex;justify-content:space-between;align-items:center;padding:4vh 7vw;letter-spacing:.17em;font-size:12px;font-weight:600}
+button{font:inherit;color:inherit;background:transparent;border:1px solid #f8f3dd88;border-radius:2em;padding:.65em 1.3em;cursor:pointer}
+section{margin:6vh 7vw 0;max-width:55rem}h1{font:normal clamp(3.1rem,9vw,8rem)/.97 Georgia,serif;letter-spacing:-.05em;margin:0}
+p{max-width:33em;line-height:1.65;font-size:clamp(1rem,1.6vw,1.25rem);color:#d6e6de}
+svg{width:100%;height:58vh;position:absolute;bottom:0;z-index:-1}
+footer{margin-top:auto;padding-top:32vh;font-size:11px;color:#bbd6ca}
+:lang(en) .zh,:lang(zh) .en{display:none}
+@media(max-width:640px){section{margin-top:3vh}h1{max-width:6em}svg{height:48vh}header,footer{font-size:10px}}
+</style>
+<main>
+<header>REAL FISHING <button onclick="document.documentElement.lang=document.documentElement.lang==='en'?'zh':'en'"><span class="en">中文</span><span class="zh">English</span></button></header>
+<section>
+<h1>REAL FISHING</h1>
+<p class="en">Cast from the shores of Cedar Lake. Choose your bait, watch the line and reel in your catch in this first-person fishing game for Android.</p>
+<p class="zh">从雪松湖岸边抛出第一竿。挑选鱼饵，观察鱼线，在这款安卓第一人称钓鱼游戏里，慢慢把鱼收进网中。</p>
+</section>
+<svg viewBox="0 0 1200 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#08282e"/><stop offset=".56" stop-color="#64a49a"/><stop offset="1" stop-color="#ffd795"/></linearGradient>
+<linearGradient id="lake" x2="0" y2="1"><stop stop-color="#518e88"/><stop offset="1" stop-color="#051c25"/></linearGradient>
+<path id="pine" d="M0 0l-12 30h6l-12 22h9l-14 26h46L9 52h9L6 30h6Z"/>
+<g id="grove"><use href="#pine"/><use href="#pine" transform="translate(25 20) scale(.8)"/><use href="#pine" transform="translate(48 33) scale(.65)"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h1200v290H0z"/>
+<circle cx="697" cy="195" r="50" fill="#ffdf98"/>
+<path fill="#477e78" d="M0 99L230 167 360 124 641 236 760 200 821 171 880 185 1120 81 1200 112V300H0"/>
+<path fill="#21575a" d="M0 176L260 142 465 216 595 244 734 248 900 222 1110 140 1200 120V300H0"/>
+<path fill="url(#lake)" d="M0 271h1200v229H0z"/>
+<g fill="#0b373d"><use href="#grove" x="290" y="181"/><use href="#grove" x="344" y="201"/><use href="#grove" transform="translate(914 179) scale(-1 1)"/>
+<path d="M0 100Q300 220 542 274L0 298M1200 80Q902 234 773 273L1200 314"/></g>
+<path stroke="#fde3a0" opacity=".65" d="M660 278h73m-60 6h44m-66 9h71m-45 11h66m-76 12h41m-27 14h42m-52 10h24"/>
+<g fill="none" stroke="#b3e1d4"><ellipse cx="584" cy="381" rx="51" ry="6" opacity=".6"/><ellipse cx="584" cy="381" rx="88" ry="11" opacity=".3"/><path d="M0 189Q330 355 584 381" opacity=".5"/></g>
+<path d="M584 353v28" stroke="#fff5d7" stroke-width="3"/><path d="M584 348v14" stroke="#ff7040" stroke-width="5"/>
+</svg>
+<footer><span>© REAL FISHING</span><span class="en">CEDAR LAKE</span><span class="zh">雪松湖</span></footer>
+</main>
+<script>if(navigator.language.startsWith('zh'))document.documentElement.lang='zh'</script>
+</html>
