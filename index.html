@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>NO.1 STUDIO — Independent Game Studio</title>
-<meta name="description" content="Explore NO.1 STUDIO, the independent game studio behind REAL FISHING. Watch gameplay, visit the fishing grounds and discover our concept art.">
+<meta name="description" content="Explore NO.1 STUDIO, the independent game studio behind REAL FISHING. Watch trailer, visit the fishing grounds and discover our concept art.">
 <meta property="og:image" content="https://nicholascsc08.github.io/media/scene0.webp">
 <meta property="og:title" content="NO.1 STUDIO">
 <meta name="theme-color" content="#101010">
 <link rel="icon" href="mark.svg">
 <link rel="preload" as="image" href="media/scene0.webp">
 <link rel="preload" as="font" crossorigin href="media/archivo.ttf">
-<link rel="stylesheet" href="studio.css">
-<script defer src="studio.js"></script>
+<link rel="stylesheet" href="studio.css?v=13">
+<script defer src="studio.js?v=13"></script>
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -43,7 +43,7 @@
 <h1 aria-label="NO.1 STUDIO">NO<span>.</span>1<br>STUDIO</h1>
 <div class="actions">
 <a class="cta" href="#games"><span data-zh="探索游戏">Explore games</span><svg><use href="#arrow"/></svg></a>
-<button class="watch"><span class="circle"><svg><use href="#play"/></svg></span><span data-zh="观看实机短片">Watch reel</span></button>
+<button class="watch"><span class="circle"><svg><use href="#play"/></svg></span><span data-zh="观看实机宣传片">Watch trailer</span></button>
 </div>
 </div>
 <div class="heroFoot">
@@ -57,14 +57,18 @@
 <div class="kicker" data-zh="游戏作品">Featured game</div>
 <h2>REAL FISHING</h2>
 <div class="feature">
-<img class="shot" src="media/canyon-vista.webp" alt="Real Fishing" loading="lazy">
+<img class="shot" src="media/canyon-vista.webp?v=13" alt="Real Fishing" loading="lazy">
 <button class="circle enlarge" aria-label="Enlarge screenshot / 放大截图"><svg><use href="#expand"/></svg></button>
 <div class="featureText"><small>ANDROID <b> / </b> <span data-zh="开发中">IN DEVELOPMENT</span></small>
 <h3 id="place" aria-live="polite"></h3>
-<p data-zh="从峡谷水库到冰川湖，在第一人称视角下读懂水面。选饵、抛竿，感受鱼线绷紧的那一刻。">Read the water from canyon reservoirs to glacial lakes. Pick a lure, cast your line and feel the tension of the first bite.</p>
-<button class="watch"><span class="circle"><svg><use href="#play"/></svg></span><span data-zh="观看实机短片">Watch gameplay</span> <small>00:21</small></button>
+<p data-zh="从雪松湖的晨光到极光峡湾的夜色，走进 13 个钓场。选饵、抛竿，在竿尖弯下的瞬间收线。">Fish 13 waters, from first light on Cedar Lake to the northern lights over Aurora Fjord. Choose your bait, cast and watch the rod tip bend.</p>
+<button class="watch"><span class="circle"><svg><use href="#play"/></svg></span><span data-zh="观看实机宣传片">Watch gameplay</span> <small>01:00</small></button>
 </div>
 </div>
+<div class="groundBar"><small data-zh="实机画面 · 13 个钓场">IN GAME · 13 WATERS</small>
+<div class="pager"><span id="groundNumber" aria-live="polite">01 / 13</span>
+<button class="circle prev" aria-label="Previous location / 上一个钓场"><svg><use href="#arrow"/></svg></button>
+<button class="circle next" aria-label="Next location / 下一个钓场"><svg><use href="#arrow"/></svg></button></div></div>
 <div class="spots"></div>
 </section>
 <section class="block" id="studio">

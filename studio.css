@@ -49,3 +49,13 @@ header,header.solid,header.open{height:72px;padding:0 var(--pad)}nav{display:non
 @media(max-aspect-ratio:1/1) and (min-aspect-ratio:4/5){#menu{display:grid}header{height:72px}}
 @media(prefers-reduced-motion:reduce){.landscape{transition:none}}
 @media(min-width:1850px){.heroFoot,header{padding-inline:0;left:6.3vw;right:6.3vw}.brand{font-size:22px}.brand img{width:54px}.kicker,nav a,.tools button{font-size:16px}}
+
+.groundBar{display:flex;align-items:center;justify-content:space-between;margin-top:22px}
+.groundBar .circle{width:38px}.groundBar .circle svg{width:18px}
+.groundBar small{letter-spacing:.12em;font-size:11px;color:#ccc}
+.spots{position:relative;display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-color:#626269 transparent;scrollbar-width:thin}
+.spots .tile{flex:0 0 calc((100% - 60px)/4);scroll-snap-align:center}
+.spots .tile:focus-visible{outline-offset:-3px}
+.feature{touch-action:pan-y pinch-zoom}
+@media(max-width:950px){.spots .tile{flex-basis:calc((100% - 24px)/3)}}
+@media(max-width:620px){.spots .tile{flex-basis:44%}.spots .tile div{aspect-ratio:1.65}.spots .tile span{font-size:12px}.groundBar .pager{gap:6px;font-size:11px}.groundBar small{font-size:9px}.groundBar .circle{width:34px}.groundBar .pager span+button{margin-left:1px}.featureText{padding:21px}}

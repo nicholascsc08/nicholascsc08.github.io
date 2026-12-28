@@ -4,10 +4,73 @@ const works=[
  ['scene0','Eclipse','日蚀'],['scene1','The Rift','冰海裂隙'],['scene2','Beyond the Gate','山门彼岸']
 ]
 const grounds=[
- ['canyon-vista','Red Canyon','赤岩峡谷'],['glacier-vista','Glacier Lake','冰川湖'],
- ['amazon-vista','Amazon River','亚马逊雨林'],['island-sunset','Obsidian Island','黑曜火山岛']
+ [
+  "canyon-vista",
+  "Red Rock Canyon",
+  "赤岩峡谷"
+ ],
+ [
+  "glacier-vista",
+  "Glacier Lake",
+  "极寒冰川"
+ ],
+ [
+  "field-cedar",
+  "Cedar Lake",
+  "雪松湖"
+ ],
+ [
+  "island-sunset",
+  "Obsidian Island",
+  "黑曜火山岛"
+ ],
+ [
+  "amazon-vista",
+  "Amazon Rainforest",
+  "亚马逊雨林"
+ ],
+ [
+  "field-sakura",
+  "Sakura Lake",
+  "樱花镜湖"
+ ],
+ [
+  "field-coral",
+  "Coral Bay",
+  "碧海珊瑚湾"
+ ],
+ [
+  "field-bayou",
+  "Misty Bayou",
+  "幽雾沼泽"
+ ],
+ [
+  "field-oasis",
+  "Golden Oasis",
+  "黄金绿洲"
+ ],
+ [
+  "field-fjord",
+  "Aurora Fjord",
+  "极光峡湾"
+ ],
+ [
+  "field-como",
+  "Lake Como",
+  "科莫湖"
+ ],
+ [
+  "field-sydney",
+  "Sydney Harbour",
+  "悉尼港"
+ ],
+ [
+  "field-cape",
+  "Table Bay",
+  "桌湾"
+ ]
 ]
-const file=item=>'media/'+item[0]+'.webp'
+const file=item=>'media/'+item[0]+'.webp?v=13'
 const saved=k=>{try{return localStorage.getItem('no1-'+k)}catch{return null}}
 const save=(k,v)=>{try{localStorage.setItem('no1-'+k,v)}catch{}}
 let zh=(saved('lang')||navigator.language).startsWith('zh')
@@ -27,7 +90,7 @@ function translate(){
   items.forEach((item,i)=>{
    const btn=document.createElement('button')
    btn.className='tile'
-   btn.innerHTML='<div><img loading="lazy" alt="" src="'+file(item)+'"></div><span><small>0'+(i+1)+'</small>'+nameOf(item)+(items===works?'<svg><use href="#expand"/></svg>':'')+'</span>'
+   btn.innerHTML='<div><img loading="lazy" alt="" src="'+file(item)+'"></div><span><small>'+String(i+1).padStart(2,'0')+'</small>'+nameOf(item)+(items===works?'<svg><use href="#expand"/></svg>':'')+'</span>'
    btn.onclick=()=>items===works?show(items,i):selectGround(i)
    grid.append(btn)
   })
@@ -36,6 +99,9 @@ function translate(){
 }
 function selectGround(i){
  ground=i
+ $('#groundNumber').textContent=String(i+1).padStart(2,'0')+' / '+grounds.length
+ const grid=$('.spots'),btn=grid.children[i]
+ grid.scrollTo({left:btn.offsetLeft-(grid.clientWidth-btn.offsetWidth)/2,behavior:document.body.classList.contains('still')?'instant':'smooth'})
  cover.src=file(grounds[i])
  cover.alt='REAL FISHING · '+nameOf(grounds[i])
  $('#place').textContent=nameOf(grounds[i])
@@ -70,13 +136,14 @@ function bindControls(el,fn){
  let start
  el.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true})
  el.addEventListener('touchend',e=>{
-  if(!start||e.target.closest('button,a,video'))return
+  if(!start||e.target.closest('button,a,video,.spots'))return
   const end=e.changedTouches[0],dx=start.clientX-end.clientX
   if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(start.clientY-end.clientY)*1.6)fn(Math.sign(dx))
   start=null
  },{passive:true})
 }
 bindControls(hero,changeScene)
+bindControls($('#games'),dx=>selectGround((ground+dx+grounds.length)%grounds.length))
 bindControls(modal,dx=>{if(group)show(group,(slide+dx+group.length)%group.length)})
 function show(items,i){
  group=items;slide=i
@@ -85,9 +152,9 @@ function show(items,i){
  $('.modalHead strong').textContent=items?nameOf(items[i]):'REAL FISHING'
  if(items){
   pic.src=file(items[i]);pic.alt=nameOf(items[i])
-  $('.modalFoot small').textContent='0'+(i+1)+' / 0'+items.length
+  $('.modalFoot small').textContent=String(i+1).padStart(2,'0')+' / '+String(items.length).padStart(2,'0')
  }else{
-  video.src='media/reel.mp4'
+  video.src='media/reel.mp4?v=13'
   video.play().catch(()=>{})
  }
  if(!modal.open)modal.showModal()
@@ -103,6 +170,7 @@ document.addEventListener('keydown',e=>{
  const dx=e.key==='ArrowLeft'?-1:1
  if(modal.open){if(group)show(group,(slide+dx+group.length)%group.length)}
  else if(hero.getBoundingClientRect().bottom>innerHeight/2)changeScene(dx)
+ else if($('.feature').getBoundingClientRect().bottom>0)selectGround((ground+dx+grounds.length)%grounds.length)
 })
 const canvas=$('canvas'),ctx=canvas.getContext('2d')
 let paused=saved('still')===null?matchMedia('(prefers-reduced-motion: reduce)').matches:saved('still')==='1'
